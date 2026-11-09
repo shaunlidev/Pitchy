@@ -1,6 +1,8 @@
 # Pitchroom v6: product and design baseline
 
-Updated: 2026-10-11. Scope: the standalone black/orange mockup and sole product/design starting point for a fresh implementation. The new app is not built yet.
+This package records the October 11, 2026 product and design baseline. Its historical prototype uses prewritten transformations and tab-local state. The implemented web application lives in `pitchroom-app/`. Use the [application README](https://github.com/shaunlidev/Pitchy/blob/main/pitchroom-app/README.md#run-locally) for the runnable entry and dated verification results.
+
+The engineering checkout includes this guide, the PRD, design, harness instructions and manifest. Gallery, prototype and evidence paths below refer to the complete original local v6 package.
 
 Pitchroom helps consultants turn messy client material into a positioning decision and a presentation they can discuss with the client. The key result is not more slides: it is a clearer choice, made visible in the work.
 
@@ -34,7 +36,7 @@ Materials <--> Clarify <--> Positioning --> Deck
 | POS | Which story should lead? | [Requirements](PRD.md#positioning) | [Layout](DESIGN.md#positioning) | [Positioning](EVIDENCE.md#positioning) |
 | DCK | Can I take this into a client discussion? | [Requirements](PRD.md#deck) | [Layout](DESIGN.md#deck) | [Deck](EVIDENCE.md#deck) |
 
-## Try the loop in three steps
+## Try the historical prototype in the complete local package
 
 1. Open [the unchanged v6 HTML](prototype/index.html) in a browser. No server, installation, API key or network is required. Click **Open sample project**.
 2. In **Clarify**, try an answer and save it to see Before/Now. Use **Materials** to inspect the files, then **Back to Clarify** to resume. Unknowns can stay open.
@@ -46,15 +48,15 @@ What you built: a fictional discussion draft from an explicit judgment. Sample u
 
 | Target | Governing documents | Do not infer |
 |---|---|---|
-| This v6 baseline and a future fresh implementation | This package, the linked HTML, and explicit later user decisions | That cleanup has implemented or authorized the entire new app |
+| Product and design for the implemented application | This package, the linked HTML, and explicit later user decisions | That cleanup has implemented or authorized the entire new app |
 | Archived Bun/TypeScript application | Historical references only under `../archive/pre-v6/` | That its Layout A, eight-slide flow, code or tests constrain the rebuild |
 | Execution and evidence safety | Self-contained safeguards in [Harness](HARNESS.md); repository work also follows `../AGENTS.md` | Automatic repair, publication, storage deletion or extra capacity |
 
 The latest user-authored PRD v0.4 is consolidated here by section. Document label `0.4-v6` means that consolidation, not a released product version. Target release remains `0.1`.
 
-Before a fresh implementation, resolve the [open decisions](PRD.md#open-decisions). This mockup has five pages and tab-local state; neither settles the new app's architecture, storage or production deck length. The archived eight-slide app is no longer an integration target.
+The PRD records the [decisions open on October 11](PRD.md#open-decisions). This mockup has five pages and tab-local state; neither settles the new app's architecture, storage or production deck length. The archived eight-slide app is no longer an integration target.
 
-All current v6 material lives in this folder. Screenshots are actual files in `screenshots/`, not links to another evidence directory. Traces, immutable recorded results and earlier v6 attempts live in `evidence/`; runnable harness utilities and archived test sources live in `harness/`. No symlinks or external image dependencies are needed to read the package. Evidence remains local and gitignored; it was moved, not duplicated or uploaded.
+In the complete original local package, screenshots are actual files in `screenshots/`, not links to another evidence directory. Traces, immutable recorded results and earlier v6 attempts live in `evidence/`; runnable harness utilities and archived test sources live in `harness/`. No symlinks or external image dependencies are needed to read the package. Evidence remains local and gitignored; it was moved, not duplicated or uploaded.
 
 ```text
 pitchroom-v6/
