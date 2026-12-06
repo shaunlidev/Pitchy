@@ -1,21 +1,34 @@
 # Pitchroom application
 
-> **2026-10-25 repaired continuation:** `62b81e2` / `story-v5-body-budget` passed one real DeepSeek Chinese-feedback revision in 21.07s. Generated body lengths were 24/34/41/35/43 words; the exact Chinese quotation, core message, proposed-versus-agreed criteria and saved unknowns were preserved. Explicit synthetic Apply, exact Deck V2 transfer and persistent HTTP readback passed. This proves the bounded saved-state continuation, not first-attempt reliability, browser QA or target-user acceptance. Earlier failures remain retained. See the [latest local report](.artifacts/english-pit17-revision-v5-20261025-01/acceptance-report.json).
+Pitchroom is implemented in this pnpm workspace. From the repository root, follow [Run locally](#run-locally) for the web app, [the workspace map](#workspace-boundaries) for its source, or the [v6 PRD](../pitchroom-v6/PRD.md) for product requirements.
 
-> **2026-10-25 authorized follow-up:** Story generation with the local-reference contract succeeded in 18.27s. Its explicit synthetic adoption, exact Story-to-Deck transfer and nine HTTP continuation checks passed. The one authorized Chinese-feedback revision returned in 22.62s but was rejected: its last body contained 47 words against the 45-word limit. The adopted Story was preserved. Offline `story-v5-body-budget` now advertises that limit in the model response schema and preserves exact saved human wording; 433 Vitest cases, 4 Node guards, types and build passed. No further model request was made. Full-loop acceptance remains open. See the [follow-up report](.artifacts/english-pit17-story-retry-20261025-01/acceptance-report.json); earlier failures below remain historical evidence.
+## Verification by stage
 
-> **2026-10-25 bounded English continuation:** actual HTTP Positioning succeeded in 50.5 seconds, but the subsequent real Story output was rejected for an invalid local evidence reference. The prior Understanding, sources and adopted state were preserved. Two of three authorized model requests were used; Chinese Story revision and Deck continuation were not run. This is not an English full-loop PASS. See the [local attempt report](.artifacts/english-pit17-resume-20261025-01/acceptance-report.json).
+| Date and version | Observed result | What remains open |
+| --- | --- | --- |
+| October 11, 2026 · v6 prototype | The original local package records scripted interactions on a fictional project. Its [guide](../pitchroom-v6/README.md) describes how to reproduce them. | Real generation, storage and user outcomes were outside the prototype. |
+| October 25 · isolated synthetic project, real DeepSeek | The team exercised Understanding, worker Clarify, Positioning and Deck. An English Story attempt failed on an evidence reference; a later revision exceeded the body limit. At `62b81e2`, one Chinese-feedback revision passed with saved-state readback. See the [dated run notes](#october-25-run-notes). | First-attempt reliability, broad model quality and target-user acceptance remain open. |
+| October 26 · PR CI workflow integrated on main at `6e255e8` | Hosted CI passed source and application checks, isolated PostgreSQL suites and seven synthetic browser scenarios. [CI run](https://github.com/shaunlidev/Pitchy/actions/runs/40325975444) | The separately retained local QA database on port 55437 has five unrun suites from the later audit. |
+| November 2 · PR 36, integrated main `06787d6` | The isolated task workflow exercised HTTP, PostgreSQL and a worker, including recovery and Deck derivation from the adopted Story. [PR 36](https://github.com/shaunlidev/Pitchy/pull/36) · [main CI](https://github.com/shaunlidev/Pitchy/actions/runs/41377554808) | Real R1, actual use, PDF/assistive-technology review and production deployment still require their own evidence. |
+
+For a newer result, record the exact revision, runtime mode, input type, outcome and skipped checks in a new dated entry. The [task acceptance protocol](docs/evals/task-acceptance-protocol.md) describes the separate engineering, semantic and user-observation requirements.
+
+## October 25 run notes
+
+These notes retain the sequence of failures and continuations from October 25, 2026. Report paths beginning with `.artifacts/` or `docs/verification/` refer to the original local application workspace.
+
+> **2026-10-25 repaired continuation:** `62b81e2` / `story-v5-body-budget` passed one real DeepSeek Chinese-feedback revision in 21.07s. Generated body lengths were 24/34/41/35/43 words; the exact Chinese quotation, core message, proposed-versus-agreed criteria and saved unknowns were preserved. Explicit synthetic Apply, exact Deck V2 transfer and persistent HTTP readback passed. This proves the bounded saved-state continuation, not first-attempt reliability, browser QA or target-user acceptance. Earlier failures remain retained. See the latest local report (`.artifacts/english-pit17-revision-v5-20261025-01/acceptance-report.json`).
+
+> **2026-10-25 authorized follow-up:** Story generation with the local-reference contract succeeded in 18.27s. Its explicit synthetic adoption, exact Story-to-Deck transfer and nine HTTP continuation checks passed. The one authorized Chinese-feedback revision returned in 22.62s but was rejected: its last body contained 47 words against the 45-word limit. The adopted Story was preserved. Offline `story-v5-body-budget` now advertises that limit in the model response schema and preserves exact saved human wording; 433 Vitest cases, 4 Node guards, types and build passed. No further model request was made. Full-loop acceptance remains open. See the follow-up report (`.artifacts/english-pit17-story-retry-20261025-01/acceptance-report.json`); earlier failures below remain historical evidence.
+
+> **2026-10-25 bounded English continuation:** actual HTTP Positioning succeeded in 50.5 seconds, but the subsequent real Story output was rejected for an invalid local evidence reference. The prior Understanding, sources and adopted state were preserved. Two of three authorized model requests were used; Chinese Story revision and Deck continuation were not run. This is not an English full-loop PASS. See the local attempt report (`.artifacts/english-pit17-resume-20261025-01/acceptance-report.json`).
 
 > **Offline follow-up:** Story prompt `story-v4-local-references` supplies a separate local reference vocabulary and constrains the model response schema to it, while preserving saved local IDs. The domain validator still rejects references to undefined bases; no automatic ID repair or adoption was added. `pnpm check` passed with 432 Vitest cases, 4 Node guard checks, types and build. No further provider call was made; live Story and full-loop acceptance remain open.
 
-> **2026-10-25 first-loop verification:**受众修订、自由故事判断、真实变化预览、明确采用与 Deck 追溯已在隔离合成项目中用真实 DeepSeek 跑通。已验证原样承接、Keep、Undo、人工编辑/旧稿、过期提示和重启恢复。此结论属于修复后的首批闭环验收，不代表首次生成可靠性、客户验收或上线就绪。原验收标准保持不变。详见 [本轮证据与限制](.artifacts/first-loop-20261025/acceptance-report.json)。Next.js 现已升级至公告修复版 16.4.1，并完成隔离构建和 HTTP 验证；原有服务/部署进程尚未由此验证重启。
+> **2026-10-25 first-loop verification:**受众修订、自由故事判断、真实变化预览、明确采用与 Deck 追溯已在隔离合成项目中用真实 DeepSeek 跑通。已验证原样承接、Keep、Undo、人工编辑/旧稿、过期提示和重启恢复。此结论属于修复后的首批闭环验收，不代表首次生成可靠性、客户验收或上线就绪。原验收标准保持不变。详见 本轮证据与限制 (`.artifacts/first-loop-20261025/acceptance-report.json`)。Next.js 现已升级至公告修复版 16.4.1，并完成隔离构建和 HTTP 验证；原有服务/部署进程尚未由此验证重启。
 
 
-> **2026-10-25 current verification:** a fresh `pitchroom-app/` implementation exists. The live web journey has now exercised real DeepSeek Understanding → worker Clarify → Positioning → Deck on an isolated synthetic PostgreSQL project. This supersedes older “not built / live not run” status statements for that narrow scope. Product acceptance remains **not passed**. See [full test matrix, DoD, actual failures and correction plan](docs/verification/2026-10-25-live-full-flow.md).
-
-
-Fresh implementation derived from the `../pitchroom-v6/` product and design baseline.
-The archived application is not an implementation dependency.
+> **2026-10-25 current verification:** a fresh `pitchroom-app/` implementation exists. The live web journey has now exercised real DeepSeek Understanding → worker Clarify → Positioning → Deck on an isolated synthetic PostgreSQL project. This supersedes older “not built / live not run” status statements for that narrow scope. Product acceptance remains **not passed**. See full test matrix, DoD, actual failures and correction plan (`docs/verification/2026-10-25-live-full-flow.md`).
 
 ## Output language
 
@@ -27,7 +40,7 @@ The persistent loop is `Materials -> Clarify -> Positioning -> Deck` for one loc
 
 The written brief now has one current version and retained history. Save changed text to create a version; Clear brief edits only the local draft until Save cleared brief removes it from current context. Saving unchanged text is a no-op. Earlier versions can be copied into the editor for review. Changed/cleared briefs invalidate upstream inputs while preserving existing Understanding, Story and Deck versions. Imported materials stay independent, even with the same name or content; legacy sources are not converted based on their filenames.
 
-PIT-20 checkpoint: 450 Vitest cases + 4 Node guards, types/build, and all 5 PostgreSQL suites (29 cases) passed. Isolated Chrome verified same-content file independence, version history, stale-tab 409 and recovery, unsaved clear after refresh, downstream history retention, and cold startup. No real model or deployment. Migration `0011_maintained_brief.sql` was applied only to dedicated QA targets, not the daily or original frozen database. See the [local report](.artifacts/pit20-brief-20261026-01/acceptance-report.json).
+PIT-20 checkpoint (October 26, 2026): 450 Vitest cases + 4 Node guards, types/build, and all 5 PostgreSQL suites (29 cases) passed. Isolated Chrome verified same-content file independence, version history, stale-tab 409 and recovery, unsaved clear after refresh, downstream history retention, and cold startup. No real model or deployment. Migration `0011_maintained_brief.sql` was applied only to dedicated QA targets, not the daily or original frozen database. See the local report (`.artifacts/pit20-brief-20261026-01/acceptance-report.json`).
 
 Positioning retains the two-lens Core Message comparison and original framing. The new Story workflow develops the chosen direction, accepts a free-text consultant judgment, and saves a locally computed before/after preview. Apply adopts the exact candidate. Keep, explicit Retry, Undo, saved-version restoration, source access, and exact manual wording remain separate actions.
 
@@ -49,7 +62,7 @@ The HTTP workspace, health and SSE boundaries accept only `fixture`, `postgres-f
 
 PIT-19 browser checkpoint (2026-10-26): mixed TXT/MD imports, unsupported/invalid UTF-8 items, transient read/server failures, saved-but-lost responses and per-file retry passed in existing Chrome against an isolated PostgreSQL QA database. The browser file input was populated directly; no native chooser, download, model call or recording. Existing material and the unsent written brief survived; a reload read the persisted inventory correctly.
 
-The run found and fixed a real remove/re-import defect: a new explicit command now restores a soft-deleted source and its original chunks. Replaying an old save command after removal instead returns a conflict; it cannot silently undo the removal. All four PostgreSQL suites passed (25 cases), alongside 446 Vitest cases, 4 Node guards, types and build. Earlier failed attempts remain local. See the [PIT-19 report](.artifacts/pit19-browser-20261026-01/acceptance-report.json). Retry file handles remain tab-local; cross-reload file retry and human acceptance are separate claims.
+The run found and fixed a real remove/re-import defect: a new explicit command now restores a soft-deleted source and its original chunks. Replaying an old save command after removal instead returns a conflict; it cannot silently undo the removal. All four PostgreSQL suites passed (25 cases), alongside 446 Vitest cases, 4 Node guards, types and build. Earlier failed attempts remain local. See the PIT-19 report (`.artifacts/pit19-browser-20261026-01/acceptance-report.json`). Retry file handles remain tab-local; cross-reload file retry and human acceptance are separate claims.
 
 The same browser restores each project's destination, inspected Clarify topic and saved Deck/page selection after reload. Removed versions and inaccessible destinations fall back safely. Navigation does not accept, apply or generate work.
 
@@ -57,7 +70,7 @@ Under the approved seven-day recovery rule, unsubmitted brief text, answers/corr
 
 Opening a draft does not extend its seven-day expiry. Expired text is ignored and removed when this site next opens or its active cleanup runs; a closed browser cannot run cleanup. Draft recovery never submits or calls a model. Navigation identifiers remain in their separate browser record. This is browser-local recovery, not cross-device storage.
 
-PIT-7 verification: 446 Vitest cases, 4 Node guards, types and build passed. Isolated Chrome checks covered refresh, tab/browser reopening, conflict choice, older-version recovery, successful draft cleanup, Story/Deck edits and service restart against the unchanged synthetic PostgreSQL project. No real-model request, recording or deployment. Human acceptance remains separate. See the [local report](.artifacts/pit7-drafts-20261025-01/acceptance-report.json).
+PIT-7 checkpoint (October 25, 2026): 446 Vitest cases, 4 Node guards, types and build passed. Isolated Chrome checks covered refresh, tab/browser reopening, conflict choice, older-version recovery, successful draft cleanup, Story/Deck edits and service restart against the unchanged synthetic PostgreSQL project. No real-model request, recording or deployment. Human acceptance remains separate. See the local report (`.artifacts/pit7-drafts-20261025-01/acceptance-report.json`).
 
 For isolated synthetic browser checks alongside an existing dev server, use `PITCHROOM_RUNTIME=fixture PITCHROOM_ISOLATED_QA=1 pnpm --filter @pitchroom/web exec next dev -H 127.0.0.1 -p 43875`. The QA build lives in `.next-qa`; it does not share the ordinary dev build lock. Do not use an existing private project as a QA target.
 
@@ -72,11 +85,11 @@ For isolated synthetic browser checks alongside an existing dev server, use `PIT
 
 ## Run locally
 
+With the workspace dependencies available, start the synthetic fixture from the repository root:
+
 ```sh
-pnpm install
-docker compose up -d postgres
-DATABASE_URL=postgres://pitchroom:pitchroom@127.0.0.1:54329/pitchroom pnpm db:migrate
-pnpm dev
+cd pitchroom-app
+PITCHROOM_RUNTIME=fixture pnpm dev
 ```
 
 Open `http://127.0.0.1:3000`. The synthetic flow supports material ingestion,
@@ -85,9 +98,11 @@ question answers, immutable versions, stale-revision rejection, explicit
 accept/apply/create boundaries, Deck editing/history, and stale Deck warnings.
 Sources expand to stable chunk IDs, offsets, and text.
 
-To run the same deterministic agent through PostgreSQL-backed state:
+To run the same deterministic agent with local PostgreSQL persistence, from `pitchroom-app/`:
 
 ```sh
+docker compose up -d postgres
+DATABASE_URL=postgres://pitchroom:pitchroom@127.0.0.1:54329/pitchroom pnpm db:migrate
 PITCHROOM_RUNTIME=postgres-fake \
 DATABASE_URL=postgres://pitchroom:pitchroom@127.0.0.1:54329/pitchroom \
 pnpm --filter @pitchroom/web exec next dev -H 127.0.0.1 -p 3001
@@ -140,8 +155,7 @@ PITCHROOM_LIVE_EVAL_ACK=synthetic-only OPENAI_API_KEY=... OPENAI_MODEL=... pnpm 
 Smoke selects five categories before the full model set. A critical failure
 stops the batch, and each batch keeps its own artifacts.
 
-Fresh non-recording browser QA passes for the complete synthetic local loop.
-The updated recorded Playwright loop was not run in the 2026-10-15 verification.
+Historical browser checks exercised the synthetic local loop without recording. The updated recording script was not run in the October 15, 2026 verification.
 Live model evaluation, deployment readiness, and real-user acceptance remain
 separate evidence gates; authorization must not be mistaken for a pass.
 
@@ -171,7 +185,7 @@ DATABASE_URL=... pnpm worker:clarify -- --once
 Supply the worker environment explicitly. The default worker processes only
 synthetic tasks; live tasks require `--live`, a pinned model, credentials and
 `PITCHROOM_LIVE_TRANSFER_ACK=authorized`. Do not start a live worker without
-separate authorization. The live adapter is implemented but not live-validated.
+separate authorization. The initial worker checks used a synthetic adapter; the [October 25 run notes](#october-25-run-notes) describe the later real-provider worker run.
 Worker leases last 90 seconds, model work is bounded to 60 seconds, and expired
 leases allow at most three automatic attempts. Failed analyses require explicit
 retry. Recovery restarts analysis from its saved snapshot, not mid-model-step.
@@ -286,8 +300,7 @@ needed after `0009_clarification_feedback`. The live-session code fingerprint no
 includes the grounding schema. Changed code requires a fresh authorized session;
 old results and budget ledgers are preserved. No model/API requests or budget
 increases are implicit in this upgrade. The existing 2,000-output-token request
-cap is unchanged; v3 adds output overhead, whose real-provider behavior remains
-unverified.
+cap is unchanged. The v3 offline checks did not measure that version’s output overhead with a real provider.
 
 Offline coverage includes the actual formal tool loop with a scripted provider,
 scoped requirements and suggestions, cross-theme and joint questions, old records
@@ -371,7 +384,7 @@ coverage includes v4 cross-connection readback, unified bases, edited/idempotent
 Apply, tamper rejection, and persisted syntax failure without implicit retry.
 These checks do not prove real-provider compatibility or semantic quality.
 
-### Bounded Clarify real-model acceptance entry (not live-validated)
+### Bounded Clarify real-model acceptance entry
 
 `pnpm --filter @pitchroom/evals eval:clarify:live` prints help and performs no
 network operation by default. It never loads `.env.local`, starts a worker, or
@@ -503,9 +516,9 @@ no real provider compatibility, pricing, token counts or judgment quality has
 been established by those tests.
 
 
-### 2026-10-25 calibration acceptance (current scoped round)
+### 2026-10-25 calibration acceptance
 
-Five user-requested repairs and real DeepSeek synthetic-material browser chain completed, without commits. PDF/assistive technology deferred by user. 385 tests, 17 PostgreSQL checks, 7 browser journeys; standalone build passed, aggregate command security-notice interruption retained. Original eight criteria unchanged; case 7 legacy keyword false-negative remains explicitly recorded. See [scoped report](docs/verification/2026-10-25-calibration-dod.md). This is engineering/assistant acceptance, not customer acceptance.
+Five user-requested repairs and real DeepSeek synthetic-material browser chain completed, without commits. PDF/assistive technology deferred by user. 385 tests, 17 PostgreSQL checks, 7 browser journeys; standalone build passed, aggregate command security-notice interruption retained. Original eight criteria unchanged; case 7 legacy keyword false-negative remains explicitly recorded. See scoped report (`docs/verification/2026-10-25-calibration-dod.md`). This is engineering/assistant acceptance, not customer acceptance.
 
 
 ## Attributable positioning wording and concurrency
